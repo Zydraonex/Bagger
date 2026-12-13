@@ -399,3 +399,5 @@ Du darfst das Projekt nachbauen, verändern und weitergeben, **aber nicht kommer
 
 Bei geänderten Versionen musst du angeben, dass sie verändert wurden. Für eine kommerzielle Nutzung frag bitte beim Autor nach.
 
+**Kontakt:** [info@etechnik-klein.de](mailto:info@etechnik-klein.de)
+
