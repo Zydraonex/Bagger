@@ -1,66 +1,66 @@
-# bagger_ctrl: excavator controller (Arduino UNO R3 + Bagger shield v2.2)
+# bagger_ctrl: Baggersteuerung (Arduino UNO R3 + Bagger-Shield v2.2)
 
-Proportional joystick control of all 4 axes (boom, stick, bucket, slew), with A4988 drivers, 2 two-axis joysticks (JH-D202X, 5 kOhm pots), 1 E-stop and 2 limit switches per axis. Hardware and wiring: `../../electronics/README.md`.
+Proportionale Joysticksteuerung aller 4 Achsen (Ausleger, Stiel, Löffel, Drehkranz) mit A4988-Treibern, 2 Joysticks mit je 2 Achsen (JH-D202X, 5-kΩ-Potis), 1 Not-Aus und 2 Endschaltern pro Achse. Hardware und Verdrahtung: [`../../electronics/README.md`](../../electronics/README.md).
 
-## Behaviour
+## Verhalten
 
-* **Joystick to speed.** Stick deflection sets the motor speed. Default ISO excavator pattern:
-  * Left stick (JOY1): X = slew, Y = stick.
-  * Right stick (JOY2): X = bucket, Y = boom.
-  * Each axis has a deadband (6 %), an expo curve for fine control near the centre, and a ramp (rpm/s). The centre position means "don't move".
-* **Start-up.** Motors stay **off** until every stick has rested centred for 0.5 s. The same applies after an E-stop or fault.
-* **E-stop** on A4: **HIGH = movement allowed**. LOW (pressed) switches the drivers off in the step interrupt within 1 ms. A HIGH that doesn't come from the NC contact (a floating pin because of a broken wire) is detected by the ADC within about 0.1 s and also counts as E-stop.
-* **Limit switches** (2 NC in series per axis, one input). The axis stops **immediately**. Only the direction it was moving in is blocked, so you can always drive away. The reached end is stored in EEPROM for the next power-up. An input that stays open far from the end (`releaseTurns`) is reported as a wire fault and blocks the axis in both directions. The other axes keep working.
-* **Joystick wires.** Every reading is taken twice, once after the ADC sample capacitor was charged to 0 V and once after it was charged to 5 V. A connected pot reads the same both times; an open wiper doesn't. Readings at the rails (a broken +5 V or GND wire) are also faults. On a fault, everything stops until the reading is plausible again and the sticks are centred.
+* **Joystick → Geschwindigkeit.** Der Ausschlag des Sticks bestimmt die Motordrehzahl. Standard ist das ISO-Baggerschema:
+  * Linker Stick (JOY1): X = Drehen, Y = Stiel.
+  * Rechter Stick (JOY2): X = Löffel, Y = Ausleger.
+  * Jede Achse hat eine Totzone (6 %), eine Expo-Kurve für Feinsteuerung um die Mitte und eine Rampe (U/min pro s). Mittelstellung heißt „nicht bewegen“.
+* **Einschalten.** Die Motoren bleiben **aus**, bis jeder Stick 0,5 s lang in der Mitte stand. Das gilt auch nach einem Not-Aus oder einem Fehler.
+* **Not-Aus** an A4: **HIGH = Fahren erlaubt**. LOW (gedrückt) schaltet die Treiber im Schritt-Interrupt innerhalb von 1 ms ab. Ein HIGH, das nicht vom Öffner kommt (ein offener Pin wegen Kabelbruch), erkennt der ADC innerhalb von etwa 0,1 s. Es zählt ebenfalls als Not-Aus.
+* **Endschalter** (2 Öffner in Reihe pro Achse, ein Eingang). Die Achse stoppt **sofort**. Gesperrt wird nur die Richtung, in die sie gefahren ist, man kann also immer wegfahren. Das erreichte Ende wird für das nächste Einschalten im EEPROM gespeichert. Ein Eingang, der weit weg vom Ende offen bleibt (`releaseTurns`), wird als Kabelfehler gemeldet und sperrt die Achse in beide Richtungen. Die anderen Achsen arbeiten weiter.
+* **Joystick-Kabel.** Jeder Wert wird zweimal gemessen: einmal, nachdem der Abtastkondensator des ADC auf 0 V geladen wurde, und einmal nach dem Laden auf 5 V. Ein angeschlossenes Poti liefert beide Male denselben Wert, ein offener Schleifer nicht. Werte direkt an den Grenzen (gebrochener +5-V- oder GND-Draht) sind ebenfalls Fehler. Bei einem Fehler steht alles, bis der Wert wieder plausibel ist und die Sticks in der Mitte stehen.
 
-## How it works on the ATmega328P
+## Funktionsweise auf dem ATmega328P
 
-* **Timer1 interrupt at 20 kHz** generates the steps. Each axis has a 16 bit phase accumulator, and all STEP pins (D2..D5 = PORTD) are set in one write. Max 10 000 steps/s per axis; the fastest default needs 5333.
-* The same interrupt reads the **4 limit inputs** (PB2..PB4, PC5) and the **E-stop** (PC4) from the port registers every 1 ms. A step into a blocked direction is never issued, even if the main loop is busy. Debounce: 2 ms to trip, 20 ms to release.
-* The main loop runs one ADC slot every 2 ms: 4 stick channels (4 conversions each, about 0.42 ms), then the E-stop check. All sticks are updated every 10 ms.
-* Build: 35 % RAM, 41 % flash.
+* Ein **Timer1-Interrupt mit 20 kHz** erzeugt die Schritte. Jede Achse hat einen 16-Bit-Phasenakkumulator, und alle STEP-Pins (D2..D5 = PORTD) werden mit einem einzigen Schreibzugriff gesetzt. Maximal 10 000 Schritte/s pro Achse, die schnellste Voreinstellung braucht 5333.
+* Derselbe Interrupt liest jede Millisekunde die **4 Endschalter-Eingänge** (PB2..PB4, PC5) und den **Not-Aus** (PC4) direkt aus den Port-Registern. Ein Schritt in eine gesperrte Richtung wird nie ausgegeben, auch wenn die Hauptschleife gerade beschäftigt ist. Entprellung: 2 ms zum Auslösen, 20 ms zum Freigeben.
+* Die Hauptschleife bearbeitet alle 2 ms einen ADC-Slot: 4 Stick-Kanäle (je 4 Wandlungen, etwa 0,42 ms), dann die Not-Aus-Prüfung. Alle Sticks werden alle 10 ms aktualisiert.
+* Speicherbedarf: 35 % RAM, 41 % Flash.
 
-## Build and upload (PlatformIO)
+## Bauen und Hochladen (PlatformIO)
 
-| Layout | |
+| Aufbau | |
 |---|---|
-| `platformio.ini` | `uno` (Arduino Uno, atmelavr) and `native` (tests on the PC) |
-| `src/main.cpp` | Main program, state machine, EEPROM, console |
-| `include/config.h` | All settings |
-| `include/axis.h` | Step interrupt, limit logic (series switches), ramped axis |
-| `include/adc_in.h` | Direct ADC access and the wire checks |
-| `test/test_logic/` | Logic tests on the PC with a simulated interrupt and an ADC model with a sample capacitor (sticks, limits, power-up on a switch, broken limit/E-stop/joystick wires) |
+| `platformio.ini` | `uno` (Arduino Uno, atmelavr) und `native` (Tests am PC) |
+| `src/main.cpp` | Hauptprogramm, Zustandsautomat, EEPROM, Konsole |
+| `include/config.h` | Alle Einstellungen |
+| `include/axis.h` | Schritt-Interrupt, Endschalter-Logik (Schalter in Reihe), Achse mit Rampe |
+| `include/adc_in.h` | Direkter ADC-Zugriff und die Kabelprüfungen |
+| `test/test_logic/` | Logik-Tests am PC mit simuliertem Interrupt und einem ADC-Modell mit Abtastkondensator (Sticks, Endschalter, Einschalten auf einem Schalter, Kabelbruch an Endschalter, Not-Aus und Joystick) |
 
 ```
-pio run                  # build
-pio run -t upload        # flash over USB
-pio device monitor       # console, 115200 baud
-pio test -e native       # logic tests, no hardware needed
+pio run                  # bauen
+pio run -t upload        # per USB flashen
+pio device monitor       # Konsole, 115200 Baud
+pio test -e native       # Logik-Tests, ohne Hardware
 ```
 
-## Settings (`config.h`)
+## Einstellungen (`config.h`)
 
-| Setting | Meaning |
+| Einstellung | Bedeutung |
 |---|---|
-| `AXIS_CFG[]` | Per axis: joystick channel (0-3), stick/motor direction invert, **microsteps (must match the MS solder jumpers)**, max rpm, ramp, gear ratio, `releaseTurns` (limit wire check) |
-| `STICK_DEADBAND`, `STICK_EXPO` | Feel of the sticks |
-| `STICK_SPAN_DEFAULT` | Counts from centre to full deflection until you run the `k` calibration |
-| `JOY_OPEN_DIFF`, `ESTOP_ADC_MIN` | Thresholds of the wire checks |
-| `ESTOP_ENABLED` | 0 = ignore the E-stop (testing on the bench only) |
-| `DISABLE_WHEN_IDLE` | Switch the drivers off after 3 s without motion. The lead screws self-lock; the slew may drift |
+| `AXIS_CFG[]` | Pro Achse: Joystick-Kanal (0–3), Stick- bzw. Motorrichtung umkehren, **Mikroschritte (müssen zu den MS-Lötbrücken passen)**, max. Drehzahl, Rampe, Übersetzung, `releaseTurns` (Kabelprüfung Endschalter) |
+| `STICK_DEADBAND`, `STICK_EXPO` | Gefühl der Sticks |
+| `STICK_SPAN_DEFAULT` | Ausschlag von der Mitte bis Vollausschlag in Zählwerten, gilt bis zur Kalibrierung mit `k` |
+| `JOY_OPEN_DIFF`, `ESTOP_ADC_MIN` | Schwellen der Kabelprüfungen |
+| `ESTOP_ENABLED` | 0 = Not-Aus ignorieren (nur für Tests auf dem Tisch!) |
+| `DISABLE_WHEN_IDLE` | Treiber nach 3 s ohne Bewegung abschalten. Die Spindeln sind selbsthemmend, der Drehkranz kann sich aber verdrehen |
 
-Default speeds: boom 300 rpm, stick/bucket 400 rpm, slew 30 rpm with a soft ramp (it turns the seat). All at 1/4 step (MS2 bridged).
+Voreingestellte Geschwindigkeiten: Ausleger 300 U/min, Stiel und Löffel 400 U/min, Drehkranz 30 U/min mit sanfter Rampe (er dreht den Sitz mit). Alle bei 1/4-Schritt (MS2 gebrückt).
 
-## First start (per axis)
+## Erster Start (pro Achse)
 
-1. Set the A4988 current limit, bridge MS2 on every driver, and wire the E-stop (NC / C / NO).
-2. Power up, open the console and type `i`. You should see `estop=ok` with an ADC value of about 1023, 4 stick values around 2048, and every limit `closed free`.
-3. **Stick range:** type `k` and move every stick to all of its ends within 10 s. The measured span is stored in EEPROM. The JH-D202X pots may not swing the full 0-5 V; without this step, full deflection might not reach full speed.
-4. Press each limit switch by hand and check with `i` that the right axis shows `OPEN`.
-5. Move each axis a little with its stick, then press one of its limit switches: the axis must stop, and moving the stick the other way must still work.
-6. Wrong stick direction for your taste: set `invertStick`. Wrong motor direction: set `invertDir`. Unlike v1.2, a swapped motor direction is no longer dangerous, because the blocked end follows from the actual direction of motion.
-7. Tune speeds live with `s<axis> <rpm>` and ramps with `a<axis> <rpm/s>` (axis 0 = boom, 1 = stick, 2 = bucket, 3 = slew), then copy the values into `config.h`.
+1. Strombegrenzung der A4988 einstellen, auf jedem Treiber MS2 brücken und den Not-Aus anschließen (NC / C / NO).
+2. Einschalten, Konsole öffnen und `i` eingeben. Erwartet: `estop=ok` mit einem ADC-Wert von etwa 1023, 4 Stick-Werte um 2048 und bei allen Endschaltern `closed free`.
+3. **Stick-Bereich:** `k` eingeben und jeden Stick innerhalb von 10 s in alle Endlagen bewegen. Der gemessene Bereich wird im EEPROM gespeichert. Die Potis der JH-D202X nutzen eventuell nicht die vollen 0–5 V. Ohne diesen Schritt erreicht Vollausschlag dann womöglich nicht die volle Geschwindigkeit.
+4. Jeden Endschalter von Hand drücken und mit `i` prüfen, dass die richtige Achse `OPEN` anzeigt.
+5. Jede Achse mit ihrem Stick ein Stück bewegen und dann einen ihrer Endschalter drücken: Die Achse muss anhalten, in die Gegenrichtung muss sie weiter fahren.
+6. Stickrichtung passt nicht → `invertStick` setzen. Motor dreht falsch herum → `invertDir` setzen. Anders als bei v1.2 ist eine vertauschte Motorrichtung nicht mehr gefährlich, weil sich das gesperrte Ende aus der tatsächlichen Bewegungsrichtung ergibt.
+7. Geschwindigkeiten live mit `s<Achse> <U/min>` und Rampen mit `a<Achse> <U/min/s>` einstellen (Achse 0 = Ausleger, 1 = Stiel, 2 = Löffel, 3 = Drehkranz) und die Werte danach in `config.h` übernehmen.
 
-## Console commands
+## Konsolenbefehle
 
-`h` help, `i` status, `c` re-calibrate stick centres, `k` stick range calibration (10 s), `r` reset after fault, `z` zero positions, `l3-` tell the firmware that axis 3 (slew) stands at its "-" end (after a wire fault, or when an axis starts on its switch without stored information), `s1 300` set the stick max rpm, `a3 30` set the slew ramp.
+`h` Hilfe, `i` Status, `c` Stick-Mitten neu kalibrieren, `k` Stick-Bereich kalibrieren (10 s), `r` Fehler zurücksetzen, `z` Positionen nullen, `l3-` der Firmware mitteilen, dass Achse 3 (Drehkranz) an ihrem „−“-Ende steht (nach einem Kabelfehler, oder wenn eine Achse ohne gespeicherte Information auf ihrem Schalter startet), `s1 300` max. Drehzahl des Stiels setzen, `a3 30` Rampe des Drehkranzes setzen.

@@ -1,104 +1,104 @@
-# Bagger shield v2.2 (Arduino UNO R3, 4x A4988), wires only
+# Bagger-Shield v2.2 (Arduino UNO R3, 4× A4988), nur Verdrahtung
 
-A 68.58 x 53.34 mm, 4-layer shield (exactly the UNO outline; In1 = solid GND plane, In2 partly a +12 V pour) for a classic **Arduino UNO R3** (ATmega328P, 5 V). It holds **no electronic parts**, only:
+Ein Shield mit 4 Lagen, 68,58 × 53,34 mm, also genau die Kontur des UNO (In1 = durchgehende GND-Fläche, In2 teilweise eine +12-V-Fläche), für einen klassischen **Arduino UNO R3** (ATmega328P, 5 V). Es trägt **keine aktiven Bauteile**, nur:
 
-- the UNO headers,
-- 4 sockets for A4988 Pololu-style carriers: U1 boom, U2 stick, U3 bucket, U4 slew,
-- solder holes for every wire,
-- solder jumpers (bare copper pads) for the microstep setting (under each driver module),
-- **reverse-polarity protection**: one SMA diode + one 47 uF SMD electrolytic per driver (under the module), and diode D1 for the UNO VIN.
+- die Stiftleisten zum UNO,
+- 4 Sockel für A4988-Treiber im Pololu-Format: U1 Ausleger, U2 Stiel, U3 Löffel, U4 Drehkranz,
+- Lötlöcher für jedes Kabel,
+- Lötbrücken (offene Kupferpads) für die Mikroschritt-Einstellung, unter jedem Treibermodul,
+- **Verpolschutz**: eine SMA-Diode und ein 47-µF-SMD-Elko pro Treiber (unter dem Modul) sowie Diode D1 für VIN am UNO.
 
-The parts that v1.2 had on the board are replaced by direct UNO pins and firmware checks: the 74HC165 limit shift register, the CD4051B joystick mux, the RC filters and pull-ups, and the supply protection.
+Was v1.2 noch auf der Platine hatte, erledigen jetzt direkte UNO-Pins und Prüfungen in der Firmware: das Schieberegister 74HC165 für die Endschalter, den Joystick-Multiplexer CD4051B, die RC-Filter und Pull-ups und die Versorgungsschutzschaltung.
 
-## What you solder
+## Was gelötet wird
 
-| Ref | Function | Holes |
+| Ref | Funktion | Löcher |
 |---|---|---|
-| J1 | Motor supply 12 V, 1.5 mm² wire | 1 = +12 V (square), 2 = GND |
-| D1 | DO-214AC (SMA) diode, e.g. SS14 / M7: VMOT -> UNO VIN | band towards `VIN` |
-| D11..D14 | DO-214AC (SMA) Schottky, **SS34 or SS24** (>= 2 A): VMOT -> driver VMOT, under each module | band towards the `VMOT` pin (top) |
-| C11..C14 | 47 uF 25 V SMD electrolytic, 6.3 x 5.4 mm (max 5.8 mm tall), under each module | `+` mark |
-| J11..J14 | Motor boom / stick / bucket / slew, 0.25 mm² (0.5 mm² max, 1.0 mm holes) | 2B 2A \| 1A 1B (coil 2 = holes 1+2, coil 1 = holes 3+4) |
-| J31, J32 | Joystick 1, joystick 2 | 1 = +5 V (both pots), 2 = X wiper, 3 = Y wiper, 4 = GND (both pots) |
-| J35 | E-stop (changeover contact) | 1 = **NC**, 2 = **C**, 3 = **NO** (1 is +5 V, 3 is GND) |
-| J21..J24 | Limit switches boom / stick / bucket / slew | 1 = input, 2 = middle (both switches), 3 = GND |
-| JPx1..JPx3 | Microstep solder jumpers MS1 / MS2 / MS3 per driver | bridge = HIGH |
-| U1..U4 | 2x female header 1x8 per driver | |
-| A1 | Male headers 1x10 + 1x8 + 1x8 + 1x6 into the UNO | |
+| J1 | Motorversorgung 12 V, Litze 1,5 mm² | 1 = +12 V (eckiges Pad), 2 = GND |
+| D1 | Diode DO-214AC (SMA), z. B. SS14 / M7: VMOT → UNO VIN | Ring zu `VIN` |
+| D11..D14 | Schottky DO-214AC (SMA), **SS34 oder SS24** (≥ 2 A): VMOT → VMOT des Treibers, unter jedem Modul | Ring zum `VMOT`-Pin (oben) |
+| C11..C14 | SMD-Elko 47 µF 25 V, 6,3 × 5,4 mm (max. 5,8 mm hoch), unter jedem Modul | Markierung `+` |
+| J11..J14 | Motor Ausleger / Stiel / Löffel / Drehkranz, 0,25 mm² (max. 0,5 mm², Löcher 1,0 mm) | 2B 2A \| 1A 1B (Spule 2 = Loch 1+2, Spule 1 = Loch 3+4) |
+| J31, J32 | Joystick 1, Joystick 2 | 1 = +5 V (beide Potis), 2 = Schleifer X, 3 = Schleifer Y, 4 = GND (beide Potis) |
+| J35 | Not-Aus (Wechsler) | 1 = **NC** (Öffner), 2 = **C** (Mittelkontakt), 3 = **NO** (Schließer); 1 ist +5 V, 3 ist GND |
+| J21..J24 | Endschalter Ausleger / Stiel / Löffel / Drehkranz | 1 = Eingang, 2 = Mitte (beide Schalter), 3 = GND |
+| JPx1..JPx3 | Mikroschritt-Lötbrücken MS1 / MS2 / MS3 pro Treiber | Brücke = HIGH |
+| U1..U4 | 2 Buchsenleisten 1×8 pro Treiber | |
+| A1 | Stiftleisten 1×10 + 1×8 + 1×8 + 1×6 zum UNO | |
 
-The signal holes are on a 2.54 mm grid (1.0 mm drill), so a pin header with Dupont plugs also fits if you prefer connectors.
+Die Signal-Löcher liegen im 2,54-mm-Raster (Bohrung 1,0 mm). Wer lieber steckt, kann also auch Stiftleisten mit Dupont-Steckern verwenden.
 
-### Joysticks (JH-D202X-R2, 2 axes, 5 kOhm)
+### Joysticks (JH-D202X-R2, 2 Achsen, 5 kΩ)
 
-Each joystick has one pot per axis and one 4-hole group (`5V X Y GND`). The two pots share the supply: one outer lug of each pot goes into `5V`, the other outer lugs into `GND`, the X wiper into `X` and the Y wiper into `Y`. Two wires share the `5V` and `GND` holes: use thin wire (0.14 mm²), twist and tin both ends together, or solder the second wire onto the pad from the top. If a stick moves the wrong way, swap the two outer lugs, or set `invertStick` in the firmware.
+Jeder Joystick hat ein Poti pro Achse und eine Lochgruppe mit 4 Löchern (`5V X Y GND`). Beide Potis teilen sich die Versorgung: Je ein äußerer Anschluss jedes Potis kommt an `5V`, die anderen äußeren Anschlüsse an `GND`, der X-Schleifer an `X` und der Y-Schleifer an `Y`. In den Löchern `5V` und `GND` stecken also jeweils zwei Drähte. Dafür dünne Litze (0,14 mm²) nehmen und die beiden Enden zusammen verdrillen und verzinnen, oder den zweiten Draht von oben auf das Pad löten. Bewegt sich ein Stick falsch herum, die beiden äußeren Anschlüsse tauschen oder in der Firmware `invertStick` setzen.
 
-Default mapping (ISO excavator pattern): **left stick JOY1**: X = slew, Y = stick. **Right stick JOY2**: X = bucket, Y = boom.
+Standardbelegung (ISO-Baggerschema): **linker Stick JOY1**: X = Drehen, Y = Stiel. **Rechter Stick JOY2**: X = Löffel, Y = Ausleger.
 
-### E-stop (16 mm mushroom, 1NO + 1NC)
+### Not-Aus (16-mm-Pilztaster, 1 Schließer + 1 Öffner)
 
-Wire it as a **changeover**: NC → hole 1 (+5 V), C → hole 2 (to A4), NO → hole 3 (GND).
+Als **Wechsler** anschließen: NC → Loch 1 (+5 V), C → Loch 2 (zu A4), NO → Loch 3 (GND).
 
-- **Released:** C is connected to NC, so A4 is HIGH (+5 V) and **movement is allowed**.
-- **Pressed:** C is connected to NO, so A4 is LOW (GND). The drivers are switched off within 1 ms by the step interrupt.
-- **Broken wire:** there is no pull-down resistor, so a broken C or NC wire would leave A4 floating. The firmware detects this with the ADC: it empties the ADC sample capacitor to 0 V and then measures A4. Only a pin really driven by the NC contact still reads about 5 V. Anything else stops the machine as an E-stop. A broken NO wire only matters while the button is pressed, and then the floating check catches it as well.
+- **Nicht gedrückt:** C ist mit NC verbunden, A4 ist HIGH (+5 V), **Fahren ist erlaubt**.
+- **Gedrückt:** C ist mit NO verbunden, A4 ist LOW (GND). Der Schritt-Interrupt schaltet die Treiber innerhalb von 1 ms ab.
+- **Kabelbruch:** Es gibt keinen Pull-down-Widerstand, ein gebrochener C- oder NC-Draht würde A4 also offen lassen. Die Firmware erkennt das mit dem ADC: Sie entlädt den Abtastkondensator des ADC auf 0 V und misst dann A4. Nur ein Pin, den der NC-Kontakt wirklich treibt, zeigt danach noch etwa 5 V. Alles andere stoppt die Maschine wie ein Not-Aus. Ein gebrochener NO-Draht spielt nur bei gedrücktem Taster eine Rolle, und dann greift die gleiche Prüfung.
 
-The E-stop only switches the firmware. **For a ride-on toy, also let a contact or relay cut the 12 V motor supply**, so stopping doesn't depend on software. The main power switch hole is in the rear of the left seat frame, within the adult's reach. The UNO + shield sit in the control box under the joysticks, USB and DC jack reachable through the box rear wall.
+Der Not-Aus schaltet nur über die Firmware. **Bei einem Aufsitz-Spielzeug zusätzlich mit einem Kontakt oder Relais die 12-V-Motorversorgung trennen**, damit das Anhalten nicht von der Software abhängt. Das Loch für den Hauptschalter ist hinten im linken Sitzrahmen, in Reichweite des Erwachsenen. UNO und Shield sitzen im Steuerkasten unter den Joysticks, USB- und Hohlstecker-Buchse sind durch die Rückwand des Kastens erreichbar.
 
-### Limit switches
+### Endschalter
 
-There is one input per axis, and **both NC switches of an axis are wired in series**: input → switch A → middle → switch B → GND. On the board (`A  A+B  B`), switch A goes between holes 1 and 2, switch B between holes 2 and 3: one wire of each switch shares the middle hole (twist and tin them together, or solder the second one on the pad from the top). The UNO's internal pull-up holds the input HIGH when the chain is open.
+Es gibt einen Eingang pro Achse, und **beide Öffner einer Achse werden in Reihe geschaltet**: Eingang → Schalter A → Mitte → Schalter B → GND. Auf der Platine (`A  A+B  B`) kommt Schalter A zwischen Loch 1 und 2, Schalter B zwischen Loch 2 und 3. Je ein Draht beider Schalter teilt sich das mittlere Loch (zusammen verdrillen und verzinnen, oder den zweiten von oben auf das Pad löten). Der interne Pull-up des UNO zieht den Eingang auf HIGH, wenn die Kette offen ist.
 
-The firmware tells the two ends apart by the direction of motion. If the input opens while the axis moves "+", the "+" end was reached, and only "+" is blocked. The end that was reached is stored in EEPROM, so an axis that stands on its switch at power-up still knows which way is free. If an axis moves `releaseTurns` motor turns away from the end and the input is still open, the wire must be broken. The firmware then blocks that axis in both directions and reports a wire fault.
+Die Firmware unterscheidet die beiden Enden über die Bewegungsrichtung. Öffnet der Eingang, während die Achse in „+“ fährt, ist das „+“-Ende erreicht, und nur „+“ wird gesperrt. Das erreichte Ende wird im EEPROM gespeichert. Eine Achse, die beim Einschalten auf ihrem Schalter steht, weiß also trotzdem, in welche Richtung sie frei ist. Fährt eine Achse `releaseTurns` Motorumdrehungen vom Ende weg und der Eingang ist immer noch offen, muss das Kabel gebrochen sein. Die Firmware sperrt die Achse dann in beide Richtungen und meldet einen Kabelfehler.
 
-### Microstep jumpers
+### Mikroschritt-Lötbrücken
 
-The A4988 has pull-downs, so an open jumper reads LOW. **Bridge MS2 on every driver for 1/4 step, the firmware default.**
+Der A4988 hat Pull-downs, eine offene Brücke ist also LOW. **Auf jedem Treiber MS2 brücken = 1/4-Schritt, die Voreinstellung der Firmware.**
 
-| Bridged | none | MS1 | MS2 | MS1+MS2 | all |
+| Gebrückt | keine | MS1 | MS2 | MS1+MS2 | alle |
 |---|---|---|---|---|---|
-| Step | full | 1/2 | **1/4** | 1/8 | 1/16 |
+| Schritt | Voll | 1/2 | **1/4** | 1/8 | 1/16 |
 
-If you choose a different setting, set `microsteps` in `config.h` to match.
+Bei einer anderen Einstellung `microsteps` in `config.h` passend setzen.
 
-### Power
+### Stromversorgung
 
-- The **UNO** supplies +5 V to the A4988 logic and the joystick pots (about 15 mA in total).
-- The UNO always runs from the 12 V motor supply: VMOT -> D1 (DO-214AC/SMA diode, e.g. M7 or SS14, band towards VIN) -> UNO VIN pin (its regulator makes the 5 V). Every consumer has its own series diode (D1 for the UNO, D11..D14 for the drivers), so a reversed 12 V supply does nothing. Each driver's diode only carries that driver's supply current (below its set phase current), so SS34 (3 A) has plenty of margin; M7 / SS14 (1 A) only if the driver current is set to <= 0.8 A. VMOT must therefore stay at 7..12 V. Don't plug a second supply into the UNO's barrel jack; USB at the same time is fine.
-- **C11..C14 are required**, not optional: the series diodes stop braking energy from the motors flowing back into the supply, so each driver's 47 uF capacitor (behind its diode) has to absorb it. Without it, VMOT at the driver spikes and kills the A4988. The diode drop (~0.4 V Schottky) slightly lowers the motor voltage.
-- **Current limit:** set it with the carrier's potentiometer, typically Vref = I_max x 8 x Rsense. Rsense differs between carriers (0.05-0.2 Ohm), so check yours. Add a heatsink above about 1 A.
-- The RESET pin of each driver is tied to its SLEEP pin, which the carrier pulls up. ERC therefore reports "RESET not driven" 4 times; that is expected.
+- Der **UNO** liefert die +5 V für die Logik der A4988 und die Joystick-Potis (zusammen etwa 15 mA).
+- Der UNO läuft immer aus der 12-V-Motorversorgung: VMOT → D1 (Diode DO-214AC/SMA, z. B. M7 oder SS14, Ring zu VIN) → VIN-Pin des UNO (dessen Regler erzeugt die 5 V). Jeder Verbraucher hat seine eigene Seriendiode (D1 für den UNO, D11..D14 für die Treiber), eine verpolte 12-V-Versorgung richtet also nichts an. Die Diode eines Treibers führt nur dessen Versorgungsstrom (unter dem eingestellten Phasenstrom). SS34 (3 A) hat deshalb reichlich Reserve, M7 / SS14 (1 A) nur bei einem Treiberstrom bis 0,8 A. VMOT muss deshalb zwischen 7 und 12 V bleiben. Keine zweite Versorgung in die Hohlbuchse des UNO stecken, USB gleichzeitig ist in Ordnung.
+- **C11..C14 sind Pflicht**, nicht optional: Die Seriendioden verhindern, dass Bremsenergie der Motoren zurück in die Versorgung fließt. Diese Energie muss deshalb der 47-µF-Kondensator hinter der Diode jedes Treibers aufnehmen. Ohne ihn gibt es Spannungsspitzen an VMOT, die den A4988 zerstören. Der Spannungsabfall an der Diode (ca. 0,4 V bei Schottky) senkt die Motorspannung etwas.
+- **Strombegrenzung:** mit dem Poti auf dem Treibermodul einstellen, üblicherweise Vref = I_max × 8 × R_sense. R_sense unterscheidet sich je nach Modul (0,05–0,2 Ω), also am eigenen Modul nachsehen. Ab etwa 1 A einen Kühlkörper aufsetzen.
+- Der RESET-Pin jedes Treibers ist mit seinem SLEEP-Pin verbunden, den das Modul hochzieht. Der ERC meldet deshalb viermal „RESET not driven“. Das ist so gewollt.
 
-## Uno pin map
+## UNO-Pinbelegung
 
-| Uno | ATmega | Function | | Uno | ATmega | Function |
+| UNO | ATmega | Funktion | | UNO | ATmega | Funktion |
 |---|---|---|---|---|---|---|
-| D2 | PD2 | STEP boom | | D10 | PB2 | limit input boom |
-| D3 | PD3 | STEP stick | | D11 | PB3 | limit input stick |
-| D4 | PD4 | STEP bucket | | D12 | PB4 | limit input bucket |
-| D5 | PD5 | STEP slew | | A5 | PC5 | limit input slew |
-| D6 | PD6 | DIR boom | | D13 | PB5 | EN (all drivers, LOW = on) |
-| D7 | PD7 | DIR stick | | A4 | PC4 | E-stop (HIGH = run) |
-| D8 | PB0 | DIR bucket | | A0 / A1 | PC0 / PC1 | JOY1 X / Y |
-| D9 | PB1 | DIR slew | | A2 / A3 | PC2 / PC3 | JOY2 X / Y |
+| D2 | PD2 | STEP Ausleger | | D10 | PB2 | Endschalter-Eingang Ausleger |
+| D3 | PD3 | STEP Stiel | | D11 | PB3 | Endschalter-Eingang Stiel |
+| D4 | PD4 | STEP Löffel | | D12 | PB4 | Endschalter-Eingang Löffel |
+| D5 | PD5 | STEP Drehkranz | | A5 | PC5 | Endschalter-Eingang Drehkranz |
+| D6 | PD6 | DIR Ausleger | | D13 | PB5 | EN (alle Treiber, LOW = an) |
+| D7 | PD7 | DIR Stiel | | A4 | PC4 | Not-Aus (HIGH = Fahren erlaubt) |
+| D8 | PB0 | DIR Löffel | | A0 / A1 | PC0 / PC1 | JOY1 X / Y |
+| D9 | PB1 | DIR Drehkranz | | A2 / A3 | PC2 / PC3 | JOY2 X / Y |
 
-D0/D1 stay free for the USB console. SDA/SCL and AREF are left open: on the UNO, SDA/SCL are the same signals as A4/A5, and the ADC uses the AVCC reference, which is the same 5 V that feeds the pots, so the readings are ratiometric.
+D0/D1 bleiben für die USB-Konsole frei. SDA/SCL und AREF bleiben offen: Beim UNO sind SDA/SCL dieselben Signale wie A4/A5, und der ADC nutzt die AVCC-Referenz, also dieselben 5 V, die auch die Potis versorgen. Die Messwerte sind damit ratiometrisch.
 
-Note on D13: while the UNO resets, the bootloader blinks the D13 LED, which briefly enables the drivers. STEP is not driven at that moment, so nothing moves in practice. A v1.2-style 10 k pull-up from EN to 5 V would prevent it, but that is a part again.
+Hinweis zu D13: Während der UNO neu startet, lässt der Bootloader die LED an D13 blinken. Dadurch werden die Treiber kurz eingeschaltet. STEP wird in diesem Moment nicht angesteuert, in der Praxis bewegt sich also nichts. Ein 10-k-Pull-up von EN nach 5 V wie bei v1.2 würde das verhindern, wäre aber wieder ein Bauteil.
 
-## Files
+## Dateien
 
-| Path | Content |
+| Pfad | Inhalt |
 |---|---|
-| `shield/bagger_shield.kicad_pro/.kicad_sch/.kicad_pcb` | KiCad 10 project: schematic, routed PCB |
-| `shield/fab/bagger_shield_gerbers_JLCPCB.zip` | Gerber and drill files, upload to JLCPCB (bare PCB, no assembly) |
+| `shield/bagger_shield.kicad_pro/.kicad_sch/.kicad_pcb` | KiCad-10-Projekt: Schaltplan, geroutete Platine |
+| `shield/fab/bagger_shield_gerbers_JLCPCB.zip` | Gerber- und Bohrdaten zum Hochladen bei JLCPCB (Leerplatine, ohne Bestückung) |
 
-## Ordering at JLCPCB
+## Bestellung bei JLCPCB
 
-Upload `bagger_shield_gerbers_JLCPCB.zip`: 4 layers, 1.6 mm, HASL. 1 oz copper is enough (the VMOT trace is 1.5 mm wide). No PCB assembly is needed.
+`bagger_shield_gerbers_JLCPCB.zip` hochladen: 4 Lagen, 1,6 mm, HASL. 1 oz Kupfer reicht (die VMOT-Leiterbahn ist 1,5 mm breit). Eine Bestückung ist nicht nötig.
 
-Hand-solder:
-- Arduino male headers 1x10 + 1x8 + 1x8 + 1x6 (or stacking headers), soldered from the top and pointing down into the Uno,
-- 8x female header 1x8, 2.54 mm (2 per driver),
-- C11..C14 (47 uF 25 V SMD 6.3x5.4) and D11..D14 (SS34) under each driver socket - solder these BEFORE the female headers,
-- solder bridges: MS2 on each driver (under the module).
-- D1: DO-214AC diode, cathode band towards the `VIN` label.
+Von Hand löten:
+- C11..C14 (47 µF 25 V SMD 6,3 × 5,4) und D11..D14 (SS34) unter jedem Treibersockel. Diese **vor** den Buchsenleisten löten.
+- D1: Diode DO-214AC, Kathodenring zur Beschriftung `VIN`.
+- Lötbrücken: MS2 auf jedem Treiber (unter dem Modul).
+- 8 Buchsenleisten 1×8, 2,54 mm (2 pro Treiber).
+- Arduino-Stiftleisten 1×10 + 1×8 + 1×8 + 1×6 (oder Stapel-Buchsenleisten), von oben gelötet, nach unten in den UNO zeigend.

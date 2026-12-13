@@ -302,6 +302,10 @@ Das Kind sitzt hinter dem Ausleger mit Blick auf den Arm und sitzt **rittlings**
 5. Joysticks von unten in den Deckel (Loch 41 mm, Andruckring mit 4× M2,5), Not-Aus (16 mm) einsetzen. Den Deckel mit 4× M3 befestigen. Die Kabel bleiben beim Abnehmen angeschlossen.
 6. Hauptschalter (12 mm) hinten in den linken Rahmen.
 
+![Bedienpult mit Joysticks und Not-Aus](docs/img/control_panel.png)
+
+*Joysticks und Not-Aus sind in der Baugruppe nur als vereinfachte Platzhalter dargestellt.*
+
 ## Elektronik / Platine
 
 | Oberseite | Unterseite |
