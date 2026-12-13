@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "Bagger")(type "KiCad")(uri "${KIPRJMOD}/lib/Bagger.kicad_sym")(options "")(descr "Bagger shield"))
+)

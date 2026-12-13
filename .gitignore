@@ -1,0 +1,25 @@
+# build / generator scripts (not published)
+*.py
+*.sh
+__pycache__/
+electronics/gen/
+electronics/tools/
+electronics/shield/route/
+# backups, logs, temporary files
+*.bak
+*.FCBak
+*.log
+*.kicad_prl
+.pio/
+render_tmp/
+old_*/
+/bucket_before_printteeth.*
+# old working renders, photos, slicer projects, sub-assembly files
+/*.png
+/*.JPG
+/*.3mf
+/*_assembly.step
+/*.FCStd
+!/arm.FCStd
+# third-party shop screenshot (not ours to publish)
+Screenshot*.png
