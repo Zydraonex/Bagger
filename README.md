@@ -31,6 +31,7 @@ Ein elektrisch angetriebener Baggerarm für den Sandkasten, mit Sitzbank für ei
 - [Elektronik / Platine](#elektronik--platine)
 - [Firmware](#firmware)
 - [Inbetriebnahme](#inbetriebnahme)
+- [Lizenz](#lizenz)
 
 ## Repository-Aufbau
 
@@ -382,3 +383,19 @@ Alle Einstellungen stehen in `include/config.h` (Achsen, Richtung, Mikroschritte
 7. Geschwindigkeiten live mit `s<Achse> <U/min>` und Rampen mit `a<Achse> <U/min/s>` testen (0 = Ausleger, 1 = Stiel, 2 = Löffel, 3 = Drehen), danach in `config.h` übernehmen.
 
 Konsolenbefehle: `h` Hilfe, `i` Status, `c` Stick-Mitten neu kalibrieren, `k` Stick-Bereich kalibrieren, `r` Fehler zurücksetzen, `z` Positionen nullen, `l3-` Achse 3 steht am „−“-Ende.
+
+## Lizenz
+
+© 2026 Timo Klein
+
+| Teil | Lizenz |
+|---|---|
+| Konstruktion (STL, STEP, FCStd), Platine (KiCad, Gerber), Bilder, Dokumentation | [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/deed.de) – siehe [`LICENSE`](LICENSE) |
+| Firmware (`firmware/`) | [PolyForm Noncommercial 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0) – siehe [`firmware/LICENSE`](firmware/LICENSE) |
+
+Du darfst das Projekt nachbauen, verändern und weitergeben, **aber nicht kommerziell nutzen**. Dazu gehört auch, dass du keine gedruckten Teile, Bausätze, Platinen oder fertigen Bagger verkaufen darfst. Bei jeder Weitergabe musst du den Urheber nennen, zum Beispiel so:
+
+> Bagger von Timo Klein, CC BY-NC 4.0, mit Link auf dieses Projekt
+
+Bei geänderten Versionen musst du angeben, dass sie verändert wurden. Für eine kommerzielle Nutzung frag bitte beim Autor nach.
+
