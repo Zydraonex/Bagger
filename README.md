@@ -223,7 +223,7 @@ Alle Gelenkbolzen bestehen aus **10-mm-Rundstahl**. Jeder Bolzen bekommt 2 gedru
 | 3 | Gewindestange M10, 400 mm, **2 mm Steigung** | ein Ende auf 8 mm abgedreht (ca. 33 mm Zapfen), davon ca. 17 mm mit M8-Gewinde (Schneideisen) |
 | 3 | Flanschmutter für die Gewindestange: Flansch Ø 42 × 10, Körper Ø 25 × 15, 6 Löcher 5 mm auf Lochkreis 35 | |
 | 6 | Kugellager 608ZZ | 2 pro Zylinder |
-| 6 | Mutter M8 | 2 pro Zylinder (Lager vorspannen + kontern), in der Liste oben enthalten |
+| 6 | Mutter M8 | 2 pro Zylinder (Lager vorspannen, Stahl auf Stahl gekontert), in der Liste oben enthalten |
 | 6 | Rollenstößel-Endschalter ME-8112 (1 Öffner + 1 Schließer) | 2 pro Zylinder |
 | 2 | Rollenhebel-Mikroschalter, ca. 20 × 10 × 6,4 mm (Typ KW12-3 / SS-5GL) | Endschalter Drehkranz |
 | 98 | Stahlkugel 6 mm | Kugeldrehkranz |
@@ -274,7 +274,8 @@ Alle drei Zylinder sind gleich aufgebaut, nur Länge und Übersetzung unterschei
 
 1. Die Gewindestange am hinteren Ende auf 8 mm abdrehen (ca. 33 mm Zapfen) und ein M8-Gewinde schneiden (ca. 17 mm).
 2. Zwei 608ZZ ins Gehäuse. Die Schubkraft nimmt die Stufe 10 → 8 mm auf, die Zugkraft Mutter 1 (M8) über die Passscheibe 8×12×0,5 am Innenring. Mutter 1 handfest anziehen, das nimmt auch das Axialspiel aus den Lagern.
-3. Das Spindelzahnrad hat vorne eine Sechskanttasche über Mutter 1. Hinten kommt die M8-Kontermutter in die runde Tasche. Zahnrad von Hand drehen (Stange festhalten), bis Mutter 1 am Lager anliegt, dann das Zahnrad halten und die Kontermutter anziehen.
+3. **Kontern, Stahl auf Stahl:** Mutter 1 von Hand bis ans Lager drehen. Mutter 1 mit einem flachen 13er-Gabelschlüssel gegenhalten und die Kontermutter direkt dagegen festziehen (ca. 8–10 Nm). Dabei auf die Stellung der Ecken achten (von hinten gesehen): Die Ecken der Kontermutter müssen **0–40° gegen den Uhrzeigersinn hinter** den Ecken von Mutter 1 stehen, also kurz bevor die Flächen fluchten. Nicht über die Flucht hinaus anziehen. Wenn das doch passiert, entweder weiterziehen bis ins nächste Fenster oder neu kontern. Tipp: vorher je eine Ecke beider Muttern mit Edding markieren.
+   Danach das Spindelzahnrad von hinten aufschieben. Es hat **eine** um 40° geschwenkte Sechskanttasche über beide Muttern und hinten eine Lippe, die auf der Kontermutter liegt. Das Rad wird nicht geklemmt, die Endkappe hält es (1,5 mm Spiel). So treibt das Rad im Uhrzeigersinn (von hinten) nur die Kontermutter und gegen den Uhrzeigersinn nur Mutter 1. In beiden Richtungen drückt es die Muttern fester gegeneinander. Kontrolle: Das Rad lässt sich bei festgehaltener Stange um höchstens 40° hin und her drehen. Mittelfeste Schraubensicherung auf beiden Muttern schadet nicht.
 4. Motor seitlich ans Gehäuse (4× M3, Köpfe in der Getriebekammer versenkt), Motorzahnrad mit Gewindestift M3 sichern, Endkappe aufsetzen.
 5. Flanschmutter mit 6× M4 an den Kolben schrauben (Gewinde gedruckt). Zwei Rippen im Zylinderrohr verhindern das Verdrehen.
 6. Kolbenstange in den Kolben stecken und mit den beiden gedruckten Stiften `rod_pin_printed_x2` von außen sichern. Das Zylinderrohr hält die Stifte gefangen.
