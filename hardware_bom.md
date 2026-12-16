@@ -9,7 +9,7 @@
 | 6 | Grub M3x5 | set screw ISO 4027/4029 (DIN 916) |
 | 1 | Grub M3x6 | set screw ISO 4027/4029 (DIN 916) |
 | 4 | Nut M2 | hex nut DIN 934 / ISO 4032 |
-| 44 | Nut M4 | hex nut DIN 934 / ISO 4032 |
+| 56 | Nut M4 | hex nut DIN 934 / ISO 4032 |
 | 21 | Nut M5 | hex nut DIN 934 / ISO 4032 |
 | 12 | Nut M6 | hex nut DIN 934 / ISO 4032 |
 | 6 | Nut M8 | hex nut DIN 934 / ISO 4032 |
@@ -22,8 +22,7 @@
 | 12 | SHCS M3x10 | socket head cap screw ISO 4762 (DIN 912) |
 | 4 | SHCS M3x12 | socket head cap screw ISO 4762 (DIN 912) |
 | 6 | SHCS M4x8 | socket head cap screw ISO 4762 (DIN 912) |
-| 12 | SHCS M4x16 | socket head cap screw ISO 4762 (DIN 912) |
-| 6 | SHCS M4x20 | socket head cap screw ISO 4762 (DIN 912) |
+| 18 | SHCS M4x20 | socket head cap screw ISO 4762 (DIN 912) |
 | 24 | SHCS M4x35 | socket head cap screw ISO 4762 (DIN 912) |
 | 8 | SHCS M5x30 | socket head cap screw ISO 4762 (DIN 912) |
 | 4 | SHCS M5x35 | socket head cap screw ISO 4762 (DIN 912) |

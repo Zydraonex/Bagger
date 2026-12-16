@@ -95,7 +95,7 @@ Volumen = Volumen des Volumenkörpers (100 % gefüllt). Das tatsächliche Filame
 | Bild | Datei | Beschreibung | Anzahl | Maße (wie exportiert) | Volumen cm³ |
 |---|---|---|---:|---|---:|
 | <img src="docs/img/act_end_cap.png" width="220"> | `act_end_cap.stl` | Endkappe Getriebekammer | **1×** | 40 x 122 x 80 mm | 66 |
-| <img src="docs/img/act_housing.png" width="220"> | `act_housing.stl` | Gehäuse: Motor, Getriebe, 2× 608ZZ | **1×** | 73 x 122 x 80 mm | 277 |
+| <img src="docs/img/act_housing.png" width="220"> | `act_housing.stl` | Gehäuse: Motor, Getriebe, 2× 608ZZ, 4 Muttertaschen M4 für die Endkappe | **1×** | 73 x 122 x 80 mm | 275 |
 | <img src="docs/img/act_barrel.png" width="220"> | `act_barrel.stl` | Zylinderrohr mit Schalterdeck | **1×** | 172 x 71 x 85 mm | 225 |
 | <img src="docs/img/act_piston.png" width="220"> | `act_piston.stl` | Kolben (Flanschmutter, verdrehgesichert) | **1×** | 48 x 48 x 30 mm | 40 |
 | <img src="docs/img/act_rod_printed.png" width="220"> | `act_rod_printed.stl` | Kolbenstange 20 mm | **1×** | 158 x 20 x 20 mm | 30 |
@@ -111,7 +111,7 @@ Volumen = Volumen des Volumenkörpers (100 % gefüllt). Das tatsächliche Filame
 | Bild | Datei | Beschreibung | Anzahl | Maße (wie exportiert) | Volumen cm³ |
 |---|---|---|---:|---|---:|
 | <img src="docs/img/act_stick_end_cap.png" width="220"> | `act_stick_end_cap.stl` | Endkappe Getriebekammer | **1×** | 40 x 122 x 80 mm | 66 |
-| <img src="docs/img/act_stick_housing.png" width="220"> | `act_stick_housing.stl` | Gehäuse: Motor, Getriebe, 2× 608ZZ | **1×** | 73 x 122 x 80 mm | 277 |
+| <img src="docs/img/act_stick_housing.png" width="220"> | `act_stick_housing.stl` | Gehäuse: Motor, Getriebe, 2× 608ZZ, 4 Muttertaschen M4 für die Endkappe | **1×** | 73 x 122 x 80 mm | 275 |
 | <img src="docs/img/act_stick_barrel.png" width="220"> | `act_stick_barrel.stl` | Zylinderrohr mit Schalterdeck | **1×** | 193 x 71 x 85 mm | 240 |
 | <img src="docs/img/act_stick_piston.png" width="220"> | `act_stick_piston.stl` | Kolben (Flanschmutter, verdrehgesichert) | **1×** | 48 x 48 x 30 mm | 40 |
 | <img src="docs/img/act_stick_rod_printed.png" width="220"> | `act_stick_rod_printed.stl` | Kolbenstange 20 mm | **1×** | 179 x 20 x 20 mm | 35 |
@@ -127,7 +127,7 @@ Volumen = Volumen des Volumenkörpers (100 % gefüllt). Das tatsächliche Filame
 | Bild | Datei | Beschreibung | Anzahl | Maße (wie exportiert) | Volumen cm³ |
 |---|---|---|---:|---|---:|
 | <img src="docs/img/act_boom_end_cap.png" width="220"> | `act_boom_end_cap.stl` | Endkappe Getriebekammer | **1×** | 40 x 130 x 94 mm | 81 |
-| <img src="docs/img/act_boom_housing.png" width="220"> | `act_boom_housing.stl` | Gehäuse: Motor, Getriebe, 2× 608ZZ | **1×** | 73 x 130 x 94 mm | 320 |
+| <img src="docs/img/act_boom_housing.png" width="220"> | `act_boom_housing.stl` | Gehäuse: Motor, Getriebe, 2× 608ZZ, 4 Muttertaschen M4 für die Endkappe | **1×** | 73 x 130 x 94 mm | 318 |
 | <img src="docs/img/act_boom_barrel.png" width="220"> | `act_boom_barrel.stl` | Zylinderrohr mit Schalterdeck | **1×** | 213 x 71 x 93 mm | 283 |
 | <img src="docs/img/act_boom_piston.png" width="220"> | `act_boom_piston.stl` | Kolben (Flanschmutter, verdrehgesichert) | **1×** | 48 x 48 x 30 mm | 40 |
 | <img src="docs/img/act_boom_rod_printed.png" width="220"> | `act_boom_rod_printed.stl` | Kolbenstange 20 mm | **1×** | 199 x 20 x 20 mm | 39 |
@@ -171,7 +171,7 @@ Die Schraubenliste wird automatisch aus dem CAD-Modell erzeugt, siehe [`hardware
 | 6 | Grub M3x5 | Gewindestift ISO 4029 (DIN 916) |
 | 1 | Grub M3x6 | Gewindestift ISO 4029 (DIN 916) |
 | 4 | Nut M2 | Sechskantmutter DIN 934 / ISO 4032 |
-| 44 | Nut M4 | Sechskantmutter DIN 934 / ISO 4032 |
+| 56 | Nut M4 | Sechskantmutter DIN 934 / ISO 4032 |
 | 21 | Nut M5 | Sechskantmutter DIN 934 / ISO 4032 |
 | 12 | Nut M6 | Sechskantmutter DIN 934 / ISO 4032 |
 | 6 | Nut M8 | Sechskantmutter DIN 934 / ISO 4032 |
@@ -184,8 +184,7 @@ Die Schraubenliste wird automatisch aus dem CAD-Modell erzeugt, siehe [`hardware
 | 12 | SHCS M3x10 | Zylinderkopf Innensechskant ISO 4762 (DIN 912) |
 | 4 | SHCS M3x12 | Zylinderkopf Innensechskant ISO 4762 (DIN 912) |
 | 6 | SHCS M4x8 | Zylinderkopf Innensechskant ISO 4762 (DIN 912) |
-| 12 | SHCS M4x16 | Zylinderkopf Innensechskant ISO 4762 (DIN 912) |
-| 6 | SHCS M4x20 | Zylinderkopf Innensechskant ISO 4762 (DIN 912) |
+| 18 | SHCS M4x20 | Zylinderkopf Innensechskant ISO 4762 (DIN 912) |
 | 24 | SHCS M4x35 | Zylinderkopf Innensechskant ISO 4762 (DIN 912) |
 | 8 | SHCS M5x30 | Zylinderkopf Innensechskant ISO 4762 (DIN 912) |
 | 4 | SHCS M5x35 | Zylinderkopf Innensechskant ISO 4762 (DIN 912) |
@@ -276,11 +275,12 @@ Alle drei Zylinder sind gleich aufgebaut, nur Länge und Übersetzung unterschei
 2. Zwei 608ZZ ins Gehäuse. Die Schubkraft nimmt die Stufe 10 → 8 mm auf, die Zugkraft Mutter 1 (M8) über die Passscheibe 8×12×0,5 am Innenring. Mutter 1 handfest anziehen, das nimmt auch das Axialspiel aus den Lagern.
 3. **Kontern, Stahl auf Stahl:** Mutter 1 von Hand bis ans Lager drehen. Mutter 1 mit einem flachen 13er-Gabelschlüssel gegenhalten und die Kontermutter direkt dagegen festziehen (ca. 8–10 Nm). Dabei auf die Stellung der Ecken achten (von hinten gesehen): Die Ecken der Kontermutter müssen **0–40° gegen den Uhrzeigersinn hinter** den Ecken von Mutter 1 stehen, also kurz bevor die Flächen fluchten. Nicht über die Flucht hinaus anziehen. Wenn das doch passiert, entweder weiterziehen bis ins nächste Fenster oder neu kontern. Tipp: vorher je eine Ecke beider Muttern mit Edding markieren.
    Danach das Spindelzahnrad von hinten aufschieben. Es hat **eine** um 40° geschwenkte Sechskanttasche über beide Muttern und hinten eine Lippe, die auf der Kontermutter liegt. Das Rad wird nicht geklemmt, die Endkappe hält es (1,5 mm Spiel). So treibt das Rad im Uhrzeigersinn (von hinten) nur die Kontermutter und gegen den Uhrzeigersinn nur Mutter 1. In beiden Richtungen drückt es die Muttern fester gegeneinander. Kontrolle: Das Rad lässt sich bei festgehaltener Stange um höchstens 40° hin und her drehen. Mittelfeste Schraubensicherung auf beiden Muttern schadet nicht.
-4. Motor seitlich ans Gehäuse (4× M3, Köpfe in der Getriebekammer versenkt), Motorzahnrad mit Gewindestift M3 sichern, Endkappe aufsetzen.
-5. Flanschmutter mit 6× M4 an den Kolben schrauben (Gewinde gedruckt). Zwei Rippen im Zylinderrohr verhindern das Verdrehen.
-6. Kolbenstange in den Kolben stecken und mit den beiden gedruckten Stiften `rod_pin_printed_x2` von außen sichern. Das Zylinderrohr hält die Stifte gefangen.
-7. Gabelkopf mit einer M5-Querschraube an die Stange.
-8. **Endschalter:** zwei ME-8112 auf das Deck am Zylinderrohr. Die Schaltstange sitzt in der Lasche am Gabelkopf. Eingefahren drückt die Lasche Schalter R, ausgefahren drückt der verstellbare Nocken Schalter E. Feineinstellung über Langlöcher (±3 mm) und Nockenposition.
+4. Motor seitlich ans Gehäuse (4× M3, Köpfe in der Getriebekammer versenkt), Motorzahnrad mit Gewindestift M3 sichern.
+5. **Endkappe:** 4 Muttern M4 (DIN 934) von oben und unten in die seitlichen Taschen des Gehäuses schieben (Schlitze in der Ober- und Unterseite, 11 mm hinter der Rückfläche). Endkappe aufsetzen und mit 4× M4×20 in die Muttern schrauben. Die Endkappe trägt die volle Zugkraft des hinteren Gabelkopfs, deshalb hält sie in Stahlmuttern und nicht in Kunststoffgewinden. Tipp: Die Mutter mit einem Inbus durch das Schraubenloch ausrichten, bevor die Schraube greift.
+6. Flanschmutter mit 6× M4 an den Kolben schrauben (Gewinde gedruckt). Zwei Rippen im Zylinderrohr verhindern das Verdrehen.
+7. Kolbenstange in den Kolben stecken und mit den beiden gedruckten Stiften `rod_pin_printed_x2` von außen sichern. Das Zylinderrohr hält die Stifte gefangen.
+8. Gabelkopf mit einer M5-Querschraube an die Stange.
+9. **Endschalter:** zwei ME-8112 auf das Deck am Zylinderrohr. Die Schaltstange sitzt in der Lasche am Gabelkopf. Eingefahren drückt die Lasche Schalter R, ausgefahren drückt der verstellbare Nocken Schalter E. Feineinstellung über Langlöcher (±3 mm) und Nockenposition.
 
 ### 3. Arm
 
