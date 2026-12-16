@@ -4,12 +4,12 @@
 
 | qty | part | standard |
 |---:|---|---|
-| 18 | BHCS M4x20 | button head screw ISO 7380 |
+| 18 | BHCS M4x30 | button head screw ISO 7380 |
 | 3 | Grub M3x4 | set screw ISO 4027/4029 (DIN 916) |
 | 6 | Grub M3x5 | set screw ISO 4027/4029 (DIN 916) |
 | 1 | Grub M3x6 | set screw ISO 4027/4029 (DIN 916) |
 | 4 | Nut M2 | hex nut DIN 934 / ISO 4032 |
-| 56 | Nut M4 | hex nut DIN 934 / ISO 4032 |
+| 74 | Nut M4 | hex nut DIN 934 / ISO 4032 |
 | 21 | Nut M5 | hex nut DIN 934 / ISO 4032 |
 | 12 | Nut M6 | hex nut DIN 934 / ISO 4032 |
 | 6 | Nut M8 | hex nut DIN 934 / ISO 4032 |

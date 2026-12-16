@@ -51,7 +51,7 @@ Ein elektrisch angetriebener Baggerarm für den Sandkasten, mit Sitzbank für ei
 - Die Bilder unten zeigen die Teile so, wie sie exportiert sind. Die Zylinderstangen, Schaltstangen und Stifte liegen bereits flach in Druckorientierung, Querbohrungen senkrecht.
 - **Stützmaterial:** Wo nötig, im Slicer „Stützen nur auf dem Druckbett“ wählen. Gut bewährt hat sich PLA als Stützmaterial unter PETG (PLA haftet auf dem Bett und löst sich sauber vom PETG). Bei `tt_base` ist dafür unter dem Motorkäfig ein Fenster im Flansch, durch das die Stütze für das Käfigdach auf dem Bett steht. Durch dasselbe Fenster wird später der Motor von unten eingesetzt.
 - Dateien mit `_xN` im Namen enthalten **ein** Teil, das **N-mal** gedruckt wird.
-- In Kolben, Zylinderrohr und Zahnradnaben sind M3/M4-Gewinde direkt mitgedruckt. Die Schrauben beim ersten Mal vorsichtig eindrehen.
+- In Zylinderrohr und Zahnradnaben sind M3/M4-Gewinde direkt mitgedruckt. Die Schrauben beim ersten Mal vorsichtig eindrehen.
 
 ## Druckteile
 
@@ -166,12 +166,12 @@ Die Schraubenliste wird automatisch aus dem CAD-Modell erzeugt, siehe [`hardware
 
 | Anzahl | Teil | Norm |
 |---:|---|---|
-| 18 | BHCS M4x20 | Linsenkopf ISO 7380 |
+| 18 | BHCS M4x30 | Linsenkopf ISO 7380 |
 | 3 | Grub M3x4 | Gewindestift ISO 4029 (DIN 916) |
 | 6 | Grub M3x5 | Gewindestift ISO 4029 (DIN 916) |
 | 1 | Grub M3x6 | Gewindestift ISO 4029 (DIN 916) |
 | 4 | Nut M2 | Sechskantmutter DIN 934 / ISO 4032 |
-| 56 | Nut M4 | Sechskantmutter DIN 934 / ISO 4032 |
+| 74 | Nut M4 | Sechskantmutter DIN 934 / ISO 4032 |
 | 21 | Nut M5 | Sechskantmutter DIN 934 / ISO 4032 |
 | 12 | Nut M6 | Sechskantmutter DIN 934 / ISO 4032 |
 | 6 | Nut M8 | Sechskantmutter DIN 934 / ISO 4032 |
@@ -277,7 +277,7 @@ Alle drei Zylinder sind gleich aufgebaut, nur Länge und Übersetzung unterschei
    Danach das Spindelzahnrad von hinten aufschieben. Es hat **eine** um 40° geschwenkte Sechskanttasche über beide Muttern und hinten eine Lippe, die auf der Kontermutter liegt. Das Rad wird nicht geklemmt, die Endkappe hält es (1,5 mm Spiel). So treibt das Rad im Uhrzeigersinn (von hinten) nur die Kontermutter und gegen den Uhrzeigersinn nur Mutter 1. In beiden Richtungen drückt es die Muttern fester gegeneinander. Kontrolle: Das Rad lässt sich bei festgehaltener Stange um höchstens 40° hin und her drehen. Mittelfeste Schraubensicherung auf beiden Muttern schadet nicht.
 4. Motor seitlich ans Gehäuse (4× M3, Köpfe in der Getriebekammer versenkt), Motorzahnrad mit Gewindestift M3 sichern.
 5. **Endkappe:** 4 Muttern M4 (DIN 934) von oben und unten in die seitlichen Taschen des Gehäuses schieben (Schlitze in der Ober- und Unterseite, 11 mm hinter der Rückfläche). Endkappe aufsetzen und mit 4× M4×20 in die Muttern schrauben. Die Endkappe trägt die volle Zugkraft des hinteren Gabelkopfs, deshalb hält sie in Stahlmuttern und nicht in Kunststoffgewinden. Tipp: Die Mutter mit einem Inbus durch das Schraubenloch ausrichten, bevor die Schraube greift.
-6. Flanschmutter mit 6× M4 an den Kolben schrauben (Gewinde gedruckt). Zwei Rippen im Zylinderrohr verhindern das Verdrehen.
+6. **Kolben:** 6 Muttern M4 (DIN 934) von außen in die radialen Schlitze des Kolbens stecken (15,5 mm vor der Rückfläche). Flanschmutter aufsetzen und mit 6× M4×30 (Linsenkopf) durch den Flansch in die Muttern schrauben. Beim Einfahren geht die volle Zugkraft über diese Schrauben, deshalb halten sie in Stahlmuttern und nicht in Kunststoffgewinden. Im Zylinderrohr sind die Muttern gefangen. Zwei Rippen im Zylinderrohr verhindern das Verdrehen.
 7. Kolbenstange in den Kolben stecken und mit den beiden gedruckten Stiften `rod_pin_printed_x2` von außen sichern. Das Zylinderrohr hält die Stifte gefangen.
 8. Gabelkopf mit einer M5-Querschraube an die Stange.
 9. **Endschalter:** zwei ME-8112 auf das Deck am Zylinderrohr. Die Schaltstange sitzt in der Lasche am Gabelkopf. Eingefahren drückt die Lasche Schalter R, ausgefahren drückt der verstellbare Nocken Schalter E. Feineinstellung über Langlöcher (±3 mm) und Nockenposition.
