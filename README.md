@@ -64,7 +64,7 @@ Volumen = Volumen des Volumenkörpers (100 % gefüllt). Das tatsächliche Filame
 | <img src="docs/img/tt_base.png" width="220"> | `tt_base.stl` | Feste Basis: Flansch 300×300 mit innerem Kugellaufring und Motorkäfig. Wird auf ein schweres Brett geschraubt. | **1×** | 300 x 300 x 83 mm | 877 |
 | <img src="docs/img/tt_gear_ring_120T.png" width="220"> | `tt_gear_ring_120T.stl` | Zahnkranz 120 Z (Modul 2), unterer äußerer Laufring, dreht sich mit | **1×** | 244 x 244 x 12 mm | 149 |
 | <img src="docs/img/tt_race_top.png" width="220"> | `tt_race_top.stl` | Oberer äußerer Laufring | **1×** | 232 x 232 x 6 mm | 55 |
-| <img src="docs/img/tt_plate.png" width="220"> | `tt_plate.stl` | Drehplatte Ø 290 / 16 mm mit Ausleger-Gabel und Lager für den Auslegerzylinder | **1×** | 290 x 290 x 280 mm | 1866 |
+| <img src="docs/img/tt_plate.png" width="220"> | `tt_plate.stl` | Drehplatte Ø 290 / 16 mm mit massivem Bock: Ausleger-Gabel oben, Lager für den Auslegerzylinder vorne, volle Gabelbreite 74 mm bis zum Teller | **1×** | 290 x 290 x 280 mm | 2087 |
 | <img src="docs/img/tt_pinion_16T.png" width="220"> | `tt_pinion_16T.stl` | Ritzel 16 Z auf der Motorwelle (1:7,5) | **1×** | 36 x 36 x 20 mm | 11 |
 | <img src="docs/img/tt_gear_guard.png" width="220"> | `tt_gear_guard.stl` | Abdeckung über Ritzel und Motorkäfig | **1×** | 67 x 67 x 40 mm | 37 |
 | <img src="docs/img/tt_slew_dog.png" width="220"> | `tt_slew_dog.stl` | Schaltnocken unter der Platte für die Drehendschalter | **1×** | 36 x 36 x 50 mm | 27 |
@@ -98,6 +98,7 @@ Volumen = Volumen des Volumenkörpers (100 % gefüllt). Das tatsächliche Filame
 | <img src="docs/img/act_housing.png" width="220"> | `act_housing.stl` | Gehäuse: Motor, Getriebe, 2× 608ZZ, 4 Muttertaschen M4 für die Endkappe | **1×** | 73 x 122 x 80 mm | 275 |
 | <img src="docs/img/act_barrel.png" width="220"> | `act_barrel.stl` | Zylinderrohr mit Schalterdeck | **1×** | 172 x 71 x 85 mm | 225 |
 | <img src="docs/img/act_piston.png" width="220"> | `act_piston.stl` | Kolben (Flanschmutter, verdrehgesichert) | **1×** | 48 x 48 x 30 mm | 40 |
+| <img src="docs/img/act_piston_tr10.png" width="220"> | `act_piston_tr10.stl` | **Alternative** zu Kolben + Flanschmutter: Kolben mit gedrucktem Tr10×2-Gewinde, spart Flanschmutter und 6× M4×30 + 6 Muttern (einfetten!) | (1×) | 48 x 48 x 40 mm | 65 |
 | <img src="docs/img/act_rod_printed.png" width="220"> | `act_rod_printed.stl` | Kolbenstange 20 mm | **1×** | 158 x 20 x 20 mm | 30 |
 | <img src="docs/img/act_rod_end.png" width="220"> | `act_rod_end.stl` | Gabelkopf | **1×** | 59 x 66 x 75 mm | 68 |
 | <img src="docs/img/act_rod_pin_printed_x2.png" width="220"> | `act_rod_pin_printed_x2.stl` | Stift Stange↔Kolben | **2×** | 18 x 5 x 5 mm | 0 |
@@ -114,6 +115,7 @@ Volumen = Volumen des Volumenkörpers (100 % gefüllt). Das tatsächliche Filame
 | <img src="docs/img/act_stick_housing.png" width="220"> | `act_stick_housing.stl` | Gehäuse: Motor, Getriebe, 2× 608ZZ, 4 Muttertaschen M4 für die Endkappe | **1×** | 73 x 122 x 80 mm | 275 |
 | <img src="docs/img/act_stick_barrel.png" width="220"> | `act_stick_barrel.stl` | Zylinderrohr mit Schalterdeck | **1×** | 193 x 71 x 85 mm | 240 |
 | <img src="docs/img/act_stick_piston.png" width="220"> | `act_stick_piston.stl` | Kolben (Flanschmutter, verdrehgesichert) | **1×** | 48 x 48 x 30 mm | 40 |
+| <img src="docs/img/act_stick_piston_tr10.png" width="220"> | `act_stick_piston_tr10.stl` | **Alternative** zu Kolben + Flanschmutter: Kolben mit gedrucktem Tr10×2-Gewinde, spart Flanschmutter und 6× M4×30 + 6 Muttern (einfetten!) | (1×) | 48 x 48 x 40 mm | 65 |
 | <img src="docs/img/act_stick_rod_printed.png" width="220"> | `act_stick_rod_printed.stl` | Kolbenstange 20 mm | **1×** | 179 x 20 x 20 mm | 35 |
 | <img src="docs/img/act_stick_rod_end.png" width="220"> | `act_stick_rod_end.stl` | Gabelkopf | **1×** | 69 x 66 x 75 mm | 87 |
 | <img src="docs/img/act_stick_rod_pin_printed_x2.png" width="220"> | `act_stick_rod_pin_printed_x2.stl` | Stift Stange↔Kolben | **2×** | 18 x 5 x 5 mm | 0 |
@@ -130,6 +132,7 @@ Volumen = Volumen des Volumenkörpers (100 % gefüllt). Das tatsächliche Filame
 | <img src="docs/img/act_boom_housing.png" width="220"> | `act_boom_housing.stl` | Gehäuse: Motor, Getriebe, 2× 608ZZ, 4 Muttertaschen M4 für die Endkappe | **1×** | 73 x 130 x 94 mm | 318 |
 | <img src="docs/img/act_boom_barrel.png" width="220"> | `act_boom_barrel.stl` | Zylinderrohr mit Schalterdeck | **1×** | 213 x 71 x 93 mm | 283 |
 | <img src="docs/img/act_boom_piston.png" width="220"> | `act_boom_piston.stl` | Kolben (Flanschmutter, verdrehgesichert) | **1×** | 48 x 48 x 30 mm | 40 |
+| <img src="docs/img/act_boom_piston_tr10.png" width="220"> | `act_boom_piston_tr10.stl` | **Alternative** zu Kolben + Flanschmutter: Kolben mit gedrucktem Tr10×2-Gewinde, spart Flanschmutter und 6× M4×30 + 6 Muttern (einfetten!) | (1×) | 48 x 48 x 40 mm | 65 |
 | <img src="docs/img/act_boom_rod_printed.png" width="220"> | `act_boom_rod_printed.stl` | Kolbenstange 20 mm | **1×** | 199 x 20 x 20 mm | 39 |
 | <img src="docs/img/act_boom_rod_end.png" width="220"> | `act_boom_rod_end.stl` | Gabelkopf | **1×** | 68 x 66 x 82 mm | 87 |
 | <img src="docs/img/act_boom_rod_pin_printed_x2.png" width="220"> | `act_boom_rod_pin_printed_x2.stl` | Stift Stange↔Kolben | **2×** | 18 x 5 x 5 mm | 0 |
@@ -220,7 +223,7 @@ Alle Gelenkbolzen bestehen aus **10-mm-Rundstahl**. Jeder Bolzen bekommt 2 gedru
 |---:|---|---|
 | 4 | Schrittmotor NEMA 17, 42,2 × 42,2 × 47,3 mm, Befestigung M3 | 3 Zylinder + Drehkranz |
 | 3 | Gewindestange M10, 400 mm, **2 mm Steigung** | ein Ende auf 8 mm abgedreht (ca. 33 mm Zapfen), davon ca. 17 mm mit M8-Gewinde (Schneideisen) |
-| 3 | Flanschmutter für die Gewindestange: Flansch Ø 42 × 10, Körper Ø 25 × 15, 6 Löcher 5 mm auf Lochkreis 35 | |
+| 3 | Flanschmutter für die Gewindestange: Flansch Ø 42 × 10, Körper Ø 25 × 15, 6 Löcher 5 mm auf Lochkreis 35 (entfällt mit `*_piston_tr10`, dann auch je 6× BHCS M4×30 + 6× Mutter M4 weniger) | |
 | 6 | Kugellager 608ZZ | 2 pro Zylinder |
 | 6 | Mutter M8 | 2 pro Zylinder (Lager vorspannen, Stahl auf Stahl gekontert), in der Liste oben enthalten |
 | 6 | Rollenstößel-Endschalter ME-8112 (1 Öffner + 1 Schließer) | 2 pro Zylinder |
@@ -261,7 +264,7 @@ Aufbau von unten nach oben: **Basis** (fest) → **Kugelring** → **Zahnkranz**
 2. Die beiden **Drehendschalter** an ihren Säulen neben dem Motorkäfig montieren (M2×14 von innen, Muttern außen, Langlöcher ±2,5 mm in der Höhe). Das muss **vor** dem Zahnkranz passieren. Die Kabel flach am Flansch entlang in den Schlitz der Säule legen.
 3. **Motor von unten** durch das Fenster im Flansch in den Käfig schieben und mit 4× M3×8 von oben am Käfigdach festschrauben. Über die Langlöcher wird später das Zahnflankenspiel eingestellt.
 4. `tt_pinion_16T` auf die Motorwelle stecken und mit dem Gewindestift M3 sichern.
-5. Zahnkranz `tt_gear_ring_120T` auflegen, die 98 Kugeln einlegen, `tt_race_top` aufsetzen, `tt_plate` darauf. Alles wird mit **12× Kreuz-Flachkopf M4×30** von unten verspannt (Mutterntaschen in der Platte). Der Spalt von 0,4 mm zwischen Zahnkranz und oberem Laufring stellt die Vorspannung ein: **gleichmäßig** anziehen, bis sich der Kranz spielfrei, aber leicht dreht.
+5. Zahnkranz `tt_gear_ring_120T` auflegen, die 98 Kugeln einlegen, `tt_race_top` aufsetzen, `tt_plate` darauf. Alles wird mit **12× Kreuz-Flachkopf M4×30** von unten verspannt (Mutterntaschen in der Platte; die beiden hinteren liegen direkt hinter dem Bock und sind von oben frei zugänglich). Der Spalt von 0,4 mm zwischen Zahnkranz und oberem Laufring stellt die Vorspannung ein: **gleichmäßig** anziehen, bis sich der Kranz spielfrei, aber leicht dreht.
 6. `tt_slew_dog` mit 2× Flachkopf M4×25 unter die Platte schrauben. Die Schalterhöhe so einstellen, dass der Nocken die Rolle ca. 2 mm eindrückt.
 7. `tt_gear_guard` mit 2× Flachkopf M3×16 auf den Motorkäfig setzen.
 
@@ -278,6 +281,7 @@ Alle drei Zylinder sind gleich aufgebaut, nur Länge und Übersetzung unterschei
 4. Motor seitlich ans Gehäuse (4× M3, Köpfe in der Getriebekammer versenkt), Motorzahnrad mit Gewindestift M3 sichern.
 5. **Endkappe:** 4 Muttern M4 (DIN 934) von oben und unten in die seitlichen Taschen des Gehäuses schieben (Schlitze in der Ober- und Unterseite, 11 mm hinter der Rückfläche). Endkappe aufsetzen und mit 4× M4×20 in die Muttern schrauben. Die Endkappe trägt die volle Zugkraft des hinteren Gabelkopfs, deshalb hält sie in Stahlmuttern und nicht in Kunststoffgewinden. Tipp: Die Mutter mit einem Inbus durch das Schraubenloch ausrichten, bevor die Schraube greift.
 6. **Kolben:** 6 Muttern M4 (DIN 934) von außen in die radialen Schlitze des Kolbens stecken (15,5 mm vor der Rückfläche). Flanschmutter aufsetzen und mit 6× M4×30 (Linsenkopf) durch den Flansch in die Muttern schrauben. Beim Einfahren geht die volle Zugkraft über diese Schrauben, deshalb halten sie in Stahlmuttern und nicht in Kunststoffgewinden. Im Zylinderrohr sind die Muttern gefangen. Zwei Rippen im Zylinderrohr verhindern das Verdrehen.
+   **Alternative `*_piston_tr10`:** Kolben mit gedrucktem Tr10×2-Gewinde (25 mm lang, ISO-2904-Mutterprofil + 0,2 mm radial / 0,1 mm Flankenspiel). Ersetzt Kolben, Flanschmutter und die 6 Schrauben + Muttern; Länge und Lage sind identisch. Stehend drucken (wie exportiert), Gewinde nicht nacharbeiten, sondern mit der Spindel einige Male durchdrehen und **gut fetten** (PTFE- oder Lithiumfett). PETG auf Stahl hat mehr Reibung als die Kaufmutter: gefettet ca. 80 % der Schubkraft (Wirkungsgrad ~0,25 statt ~0,31), trocken nur ~50 %. Für Löffel- und Stielzylinder reicht das. Beim Auslegerzylinder (Bedarf 612 N) wird es bei 0,3 Nm Motormoment knapp (~600 N), mit 0,45 Nm (~900 N) passt es. Dort lieber den Motorstrom etwas höher stellen oder die Kaufmutter nehmen.
 7. Kolbenstange in den Kolben stecken und mit den beiden gedruckten Stiften `rod_pin_printed_x2` von außen sichern. Das Zylinderrohr hält die Stifte gefangen.
 8. Gabelkopf mit einer M5-Querschraube an die Stange.
 9. **Endschalter:** zwei ME-8112 auf das Deck am Zylinderrohr. Die Schaltstange sitzt in der Lasche am Gabelkopf. Eingefahren drückt die Lasche Schalter R, ausgefahren drückt der verstellbare Nocken Schalter E. Feineinstellung über Langlöcher (±3 mm) und Nockenposition.
