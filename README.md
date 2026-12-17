@@ -148,8 +148,8 @@ Volumen = Volumen des Volumenkörpers (100 % gefüllt). Das tatsächliche Filame
 | <img src="docs/img/seat_frame_L.png" width="220"> | `seat_frame_L.stl` | Seitenrahmen links (mit Loch für den Hauptschalter) | **1×** | 305 x 295 x 32 mm | 847 |
 | <img src="docs/img/seat_frame_R.png" width="220"> | `seat_frame_R.stl` | Seitenrahmen rechts | **1×** | 305 x 295 x 32 mm | 851 |
 | <img src="docs/img/seat_bench.png" width="220"> | `seat_bench.stl` | Sitzbank 200×170 | **1×** | 170 x 200 x 15 mm | 498 |
-| <img src="docs/img/seat_footrest_L.png" width="220"> | `seat_footrest_L.stl` | Fußstütze links | **1×** | 190 x 250 x 110 mm | 708 |
-| <img src="docs/img/seat_footrest_R.png" width="220"> | `seat_footrest_R.stl` | Fußstütze rechts | **1×** | 190 x 250 x 110 mm | 708 |
+| <img src="docs/img/seat_footrest_L.png" width="220"> | `seat_footrest_L.stl` | Fußstütze links | **1×** | 190 x 250 x 110 mm | 643 |
+| <img src="docs/img/seat_footrest_R.png" width="220"> | `seat_footrest_R.stl` | Fußstütze rechts | **1×** | 190 x 250 x 110 mm | 643 |
 | <img src="docs/img/seat_box.png" width="220"> | `seat_box.stl` | Steuerkasten (UNO + Shield + Treiber) | **1×** | 86 x 175 x 120 mm | 285 |
 | <img src="docs/img/seat_box_lid.png" width="220"> | `seat_box_lid.stl` | Bedienpult-Deckel: 2 Joysticks + Not-Aus | **1×** | 86 x 175 x 7 mm | 49 |
 
